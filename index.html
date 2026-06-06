@@ -1,0 +1,119 @@
+<!-- =======================
+     FILE: index.html
+     CoffeeMe by Sarah
+     ======================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CoffeeMe by Sarah</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+    <div class="page-transition" id="pageTransition"></div>
+    <!-- Page Loader -->
+<div class="page-loader" id="pageLoader">
+  <div class="loader-coffee"></div>
+</div>
+
+<!-- Scroll Progress -->
+<div id="scrollProgress"></div>
+
+<!-- Back to Top -->
+<button id="backToTop">↑</button>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+  <div class="logo">CoffeeMe <span>by Sarah</span></div>
+
+  <nav id="navMenu">
+    <a href="index.html" class="active">Home</a>
+    <a href="about.html">About</a>
+    <a href="menu.html">Menu</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <div class="menu-toggle" id="menuToggle">
+    ☰
+  </div>
+</header>
+
+<!-- ================= HERO SECTION ================= -->
+<section class="hero">
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <h1>Welcome to CoffeeMe by Sarah</h1>
+    <p>A cozy café experience crafted with love, aroma, and warmth.</p>
+
+    <div class="hero-buttons">
+      <a href="menu.html" class="btn primary">View Menu</a>
+      <a href="contact.html" class="btn secondary">Visit Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURED DRINKS ================= -->
+<section class="featured">
+  <h2>Today's Favorites</h2>
+
+  <div class="card-container">
+
+    <div class="card">
+      <img src="assets/images/cappuccino.jpeg" alt="Cappuccino">
+      <h3>Cappuccino</h3>
+      <p>Rich espresso with creamy foam art.</p>
+    </div>
+
+    <div class="card">
+      <img src="assets/images/iced-caramel-latte.jpeg" alt="Iced Latte">
+      <h3>Iced Caramel Latte</h3>
+      <p>Sweet caramel blended with cold milk & espresso.</p>
+    </div>
+
+    <div class="card">
+      <img src="assets/images/croissant.jpeg" alt="Croissant">
+      <h3>Butter Croissant</h3>
+      <p>Flaky, golden, freshly baked perfection.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= ABOUT PREVIEW ================= -->
+<section class="about-preview">
+  <div class="about-image">
+    <img src="assets/images/cafe-interior.jpeg" alt="Cafe Interior">
+  </div>
+
+  <div class="about-text">
+    <h2>Our Story</h2>
+    <p>
+      CoffeeMe by Sarah was created to bring warmth and calm into every cup.
+      A place where coffee is not just a drink, but a memory.
+    </p>
+
+    <a href="about.html" class="btn primary">Learn More</a>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <p>© 2026 CoffeeMe by Sarah. All rights reserved.</p>
+</footer>
+
+<!-- JS -->
+<script src="js/main.js"></script>
+
+</body>
+</html>

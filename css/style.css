@@ -1,0 +1,424 @@
+/* =========================
+   FILE: style.css
+   CoffeeMe by Sarah
+   FINAL POLISH SYSTEM
+   ========================= */
+
+/* ================= ROOT VARIABLES ================= */
+:root {
+  --coffee: #4B2E2A;
+  --cream: #F5E9DA;
+  --latte: #D8C3A5;
+  --espresso: #1F1412;
+  --gold: #C8A45D;
+
+  --shadow-sm: 0 6px 16px rgba(0,0,0,0.08);
+  --shadow-md: 0 12px 28px rgba(0,0,0,0.12);
+  --shadow-lg: 0 20px 50px rgba(0,0,0,0.15);
+
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  --transition: all 0.35s ease;
+}
+
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: var(--cream);
+  color: var(--espresso);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ================= TYPOGRAPHY ================= */
+h1, h2, h3 {
+  font-family: "Playfair Display", serif;
+  letter-spacing: -0.5px;
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 2.4rem; margin-bottom: 20px; }
+h3 { font-size: 1.3rem; }
+
+h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--gold);
+  margin-top: 10px;
+  border-radius: 10px;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 8%;
+  background: rgba(245, 233, 218, 0.92);
+  backdrop-filter: blur(14px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.logo {
+  font-family: "Playfair Display", serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--coffee);
+}
+
+.logo span {
+  color: var(--gold);
+  font-size: 0.9rem;
+}
+
+/* NAV LINKS */
+nav {
+  display: flex;
+  gap: 22px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--espresso);
+  font-weight: 500;
+  position: relative;
+  transition: var(--transition);
+}
+
+/* ACTIVE LINK */
+nav a.active {
+  color: var(--coffee);
+  font-weight: 600;
+}
+
+nav a.active::after {
+  width: 100%;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: var(--gold);
+  transition: var(--transition);
+}
+
+nav a:hover {
+  color: var(--coffee);
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* ================= BUTTON SYSTEM ================= */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+/* BUTTON HOVER ANIMATION */
+.btn::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.15);
+  top: 0;
+  left: -100%;
+  transition: 0.4s;
+}
+
+.btn:hover::after {
+  left: 0;
+}
+
+.btn.primary {
+  background: var(--coffee);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn.primary:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  background: var(--espresso);
+}
+
+.btn.secondary {
+  border: 1.5px solid var(--coffee);
+  color: var(--coffee);
+  background: transparent;
+}
+
+.btn.secondary:hover {
+  background: var(--coffee);
+  color: white;
+}
+
+/* ================= SECTIONS ================= */
+section {
+  padding: 90px 8%;
+}
+
+/* ================= HERO ================= */
+.hero,
+.about-hero,
+.menu-hero,
+.contact-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0.25));
+}
+
+.hero-content {
+  position: relative;
+  color: white;
+  max-width: 700px;
+}
+
+/* ================= CARDS ================= */
+.card,
+.menu-item,
+.philosophy-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.card:hover,
+.menu-item:hover,
+.philosophy-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ================= IMAGES ================= */
+img {
+  transition: transform 0.5s ease;
+}
+
+img:hover {
+  transform: scale(1.03);
+}
+
+/* ================= FOOTER ================= */
+footer {
+  text-align: center;
+  padding: 30px;
+  background: var(--espresso);
+  color: var(--cream);
+}
+
+/* ================= SCROLL ANIMATION SYSTEM ================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+  h1 { font-size: 2.2rem; }
+  h2 { font-size: 2rem; }
+
+  nav {
+    gap: 14px;
+  }
+
+  section {
+    padding: 70px 6%;
+  }
+}
+/* =========================
+   LEVEL 2 LUXURY ADDITIONS
+   CoffeeMe by Sarah
+   ========================= */
+
+/* ================= PAGE LOADER ================= */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.page-loader.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-coffee {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(75,46,42,0.2);
+  border-top: 4px solid var(--coffee);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ================= SCROLL PROGRESS BAR ================= */
+#scrollProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--coffee), var(--gold));
+  z-index: 9999;
+}
+
+/* ================= BACK TO TOP BUTTON ================= */
+#backToTop {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: var(--coffee);
+  color: white;
+  border: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+}
+
+#backToTop.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+#backToTop:hover {
+  transform: translateY(-3px);
+}
+
+/* ================= PARALLAX HERO ================= */
+.hero {
+  background-attachment: scroll;
+  background-position: center;
+  background-size: cover;
+  position: relative;
+  overflow: hidden;
+}
+
+/* fallback for mobile (disable parallax) */
+@media (max-width: 768px) {
+  .hero {
+    background-attachment: scroll;
+  }
+}
+
+/* ================= MENU FILTER ANIMATION ================= */
+.menu-item {
+  transform: scale(1);
+  opacity: 1;
+  transition: all 0.4s ease;
+}
+
+.menu-item.hide {
+  transform: scale(0.85);
+  opacity: 0;
+  pointer-events: none;
+}
+/* ================= PAGE TRANSITION SYSTEM ================= */
+
+.page-transition {
+  position: fixed;
+  inset: 0;
+  background: var(--cream);
+  z-index: 99999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.page-transition.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* page fade-in effect */
+body {
+  animation: pageFadeIn 0.6s ease;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* hover reveal system (portfolio style) */
+.reveal,
+.card,
+.menu-item,
+.philosophy-card,
+.about-preview,
+.contact-section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.7s ease;
+}
+
+.reveal.active,
+.card.active,
+.menu-item.active,
+.philosophy-card.active,
+.about-preview.active,
+.contact-section.active {
+  opacity: 1;
+  transform: translateY(0);
+}

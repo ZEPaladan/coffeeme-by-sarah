@@ -1,0 +1,211 @@
+/* =========================
+   FILE: menu.css
+   CoffeeMe by Sarah
+   LUXURY MENU CATALOG EXPERIENCE
+   ========================= */
+
+/* ================= HERO ================= */
+.menu-hero {
+  height: 65vh;
+  background: url("../assets/images/menu-bg.jpeg") center/cover no-repeat;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.menu-hero .hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.65),
+    rgba(0,0,0,0.25)
+  );
+}
+
+.menu-hero .hero-content {
+  position: relative;
+  color: white;
+  max-width: 750px;
+  padding: 0 20px;
+}
+
+.menu-hero h1 {
+  font-size: 3.2rem;
+  margin-bottom: 10px;
+}
+
+.menu-hero p {
+  opacity: 0.9;
+  font-size: 1.1rem;
+}
+
+/* ================= FILTER SECTION ================= */
+.menu-filter {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 50px 8% 30px;
+}
+
+/* premium filter buttons */
+.filter-btn {
+  padding: 10px 18px;
+  border-radius: 30px;
+  border: 1.5px solid var(--coffee);
+  background: transparent;
+  color: var(--coffee);
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filter-btn:hover {
+  background: var(--coffee);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.filter-btn.active {
+  background: var(--coffee);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ================= MENU GRID ================= */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 28px;
+  padding: 0 8% 100px;
+}
+
+/* ================= MENU ITEM CARD ================= */
+.menu-item {
+  background: white;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  transition: var(--transition);
+  position: relative;
+}
+
+.menu-item:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-md);
+}
+
+/* IMAGE ZOOM EFFECT */
+.menu-item img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.menu-item:hover img {
+  transform: scale(1.08);
+}
+
+/* ITEM TEXT */
+.menu-item h3 {
+  margin-top: 14px;
+  font-size: 1.2rem;
+}
+
+.menu-item p {
+  font-size: 0.9rem;
+  color: #666;
+  padding: 0 14px 18px;
+  line-height: 1.5;
+}
+
+/* ================= PRICE TAG STYLE (OPTIONAL PREMIUM TOUCH) ================= */
+.menu-item::after {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(200, 164, 93, 0.9);
+  color: white;
+  font-size: 0.7rem;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* ================= HOVER LIFT FEEL ================= */
+.menu-item,
+.filter-btn {
+  transition: var(--transition);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .menu-hero h1 {
+    font-size: 2.4rem;
+  }
+
+  .menu-grid {
+    gap: 18px;
+    padding: 0 6% 80px;
+  }
+}
+/* ================= CLEAN LAYOUT FILTER SYSTEM (FINAL FIX) ================= */
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 28px;
+}
+
+/* base state */
+.menu-item {
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+/* hidden state (IMPORTANT: no layout breaking) */
+.menu-item.hide {
+  opacity: 0;
+  transform: scale(0.92);
+  pointer-events: none;
+}
+
+/* visible state */
+.menu-item.show {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 28px;
+}
+
+/* IMPORTANT: allows reordering */
+.menu-item {
+  transition: all 0.35s ease;
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* hidden state */
+.menu-item.hide {
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none;
+}
+
+/* visible state */
+.menu-item.show {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}

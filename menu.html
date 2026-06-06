@@ -1,0 +1,133 @@
+<!-- =======================
+     FILE: menu.html
+     CoffeeMe by Sarah
+     ======================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Menu | CoffeeMe by Sarah</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+    <div class="page-transition" id="pageTransition"></div>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+  <div class="logo">CoffeeMe <span>by Sarah</span></div>
+
+  <nav id="navMenu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="menu.html" class="active">Menu</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <div class="menu-toggle" id="menuToggle">☰</div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="page-hero menu-hero">
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <h1>Our Menu</h1>
+    <p>Carefully crafted drinks and pastries made to brighten your day.</p>
+  </div>
+</section>
+
+<!-- ================= FILTER BUTTONS ================= -->
+<section class="menu-filter">
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="coffee">Coffee</button>
+  <button class="filter-btn" data-filter="pastry">Pastries</button>
+</section>
+
+<!-- ================= MENU GRID ================= -->
+<section class="menu-grid" id="menuGrid">
+
+  <!-- ===== COFFEE ITEMS ===== -->
+  <div class="menu-item" data-category="coffee">
+    <img src="assets/images/espresso.jpeg" alt="Espresso">
+    <h3>Espresso</h3>
+    <p>Strong, bold, and pure coffee essence.</p>
+  </div>
+
+  <div class="menu-item" data-category="coffee">
+    <img src="assets/images/cappuccino.jpeg" alt="Cappuccino">
+    <h3>Cappuccino</h3>
+    <p>Espresso with creamy milk foam art.</p>
+  </div>
+
+  <div class="menu-item" data-category="coffee">
+    <img src="assets/images/iced-caramel-latte.jpeg" alt="Iced Caramel Latte">
+    <h3>Iced Caramel Latte</h3>
+    <p>Sweet caramel blended with cold espresso milk.</p>
+  </div>
+
+  <div class="menu-item" data-category="coffee">
+    <img src="assets/images/matcha-latte.jpeg" alt="Matcha Latte">
+    <h3>Matcha Latte</h3>
+    <p>Earthy green tea blended with smooth milk.</p>
+  </div>
+
+  <div class="menu-item" data-category="coffee">
+    <img src="assets/images/americano.jpeg" alt="Americano">
+    <h3>Americano</h3>
+    <p>Simple black coffee with rich aroma.</p>
+  </div>
+
+  <!-- ===== PASTRIES ===== -->
+  <div class="menu-item" data-category="pastry">
+    <img src="assets/images/croissant.jpeg" alt="Croissant">
+    <h3>Butter Croissant</h3>
+    <p>Flaky, buttery, golden perfection.</p>
+  </div>
+
+  <div class="menu-item" data-category="pastry">
+    <img src="assets/images/blueberry-cheesecake.jpeg" alt="Cheesecake">
+    <h3>Blueberry Cheesecake</h3>
+    <p>Creamy cheesecake with fresh blueberry topping.</p>
+  </div>
+
+  <div class="menu-item" data-category="pastry">
+    <img src="assets/images/chocolate-muffin.jpeg" alt="Muffin">
+    <h3>Chocolate Muffin</h3>
+    <p>Soft, rich chocolate with a moist center.</p>
+  </div>
+
+  <div class="menu-item" data-category="pastry">
+    <img src="assets/images/strawberry-tart.jpeg" alt="Strawberry Tart">
+    <h3>Strawberry Tart</h3>
+    <p>Fresh strawberries with glossy glaze finish.</p>
+  </div>
+
+  <div class="menu-item" data-category="pastry">
+    <img src="assets/images/cinnamon-roll.jpeg" alt="Cinnamon Roll">
+    <h3>Cinnamon Roll</h3>
+    <p>Warm cinnamon swirl with sweet icing drizzle.</p>
+  </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <p>© 2026 CoffeeMe by Sarah. All rights reserved.</p>
+</footer>
+
+<!-- JS -->
+<script src="js/main.js"></script>
+<script src="js/menu-filter.js"></script>
+
+</body>
+</html>
